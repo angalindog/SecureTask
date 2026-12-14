@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Editar tarea · SecureTask{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow"><a href="{{ url_for('tasks') }}">← Volver a tareas</a></p>
+    <h1>Editar tarea</h1>
+  </div>
+</header>
+
+<section class="card">
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    {% include "_task_fields.html" %}
+    <div class="actions">
+      <button type="submit" class="button button-primary">Guardar cambios</button>
+      <a class="button button-outline" href="{{ url_for('tasks') }}">Cancelar</a>
+    </div>
+  </form>
+</section>
+
+<section class="card danger-zone">
+  <h2>Eliminar tarea</h2>
+  <p>Esta acción no se puede deshacer.</p>
+  <form method="post" action="{{ url_for('delete', tid=tarea.id) }}"
+        data-confirm="¿Eliminar la tarea «{{ tarea.title }}»?">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button type="submit" class="button button-danger">Eliminar definitivamente</button>
+  </form>
+</section>
+{% endblock %}

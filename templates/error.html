@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} · SecureTask{% endblock %}
+{% block content %}
+<section class="card auth-card">
+  <p class="eyebrow">SecureTask</p>
+  <h1>Error {{ code }}</h1>
+  <p>{{ mensaje }}</p>
+  <div class="actions">
+    {% if session.uid %}
+      <a class="button button-primary" href="{{ url_for('tasks') }}">Volver a mis tareas</a>
+    {% else %}
+      <a class="button button-primary" href="{{ url_for('login') }}">Volver al ingreso</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

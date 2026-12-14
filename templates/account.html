@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · SecureTask{% endblock %}
+{% block content %}
+<section class="card auth-card">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">{{ "Enlace temporal" if reset else "Recuperación" }}</p>
+      <h1>{{ title }}</h1>
+    </div>
+  </header>
+
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+
+    {% if reset %}
+      <div class="field">
+        <label for="password">Nueva contraseña</label>
+        <div class="password-field">
+          <input id="password" name="password" type="password" required
+                 minlength="12" maxlength="128" autocomplete="new-password"
+                 data-strength-input>
+          <button type="button" class="button button-small button-outline"
+                  data-toggle-password data-target="password" aria-pressed="false">
+            Mostrar
+          </button>
+        </div>
+        <div class="strength" data-strength-meter hidden>
+          <div class="strength-bar"><span class="strength-fill" data-strength-fill></span></div>
+          <p class="hint" data-strength-text aria-live="polite">Mínimo 12 caracteres.</p>
+        </div>
+      </div>
+      <p class="hint">Este enlace es de un solo uso y vence a los 10 minutos.</p>
+    {% else %}
+      <div class="field">
+        <label for="username">Usuario</label>
+        <input id="username" name="username" required maxlength="30"
+               autocomplete="username" value="{{ request.form.get('username', '') }}">
+      </div>
+      <p class="hint">Por seguridad, la respuesta es la misma exista o no la cuenta.</p>
+    {% endif %}
+
+    <button type="submit" class="button button-primary">Continuar</button>
+  </form>
+
+  <div class="auth-links">
+    <a href="{{ url_for('login') }}">Volver al ingreso</a>
+  </div>
+</section>
+{% endblock %}

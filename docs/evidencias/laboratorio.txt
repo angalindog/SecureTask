@@ -1,0 +1,58 @@
+== Puertos en escucha ==
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      128        127.0.0.1:5000      0.0.0.0:*    users:(("python",pid=9198,fd=4))
+
+== Certificado TLS autofirmado ==
+subject=O = Dummy Certificate, CN = *
+issuer=O = Dummy Certificate, CN = *
+notBefore=Dec 14 09:04:29 2026 GMT
+notAfter=Dec 14 09:04:29 2027 GMT
+sha256 Fingerprint=1F:B2:A3:AC:A4:DE:D2:56:BA:49:44:60:0C:25:4B:B2:D5:85:42:EC:D3:9C:32:FF:7D:14:97:35:AC:94:E4:17
+
+== Cabeceras de la respuesta local ==
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.3
+Date: Mon, 14 Dec 2026 09:14:15 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 3009
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=31536000
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Cache-Control: no-store
+Vary: Cookie
+Set-Cookie: __Host-st_session=eyJjYXB0Y2hhX25vbmNlIjoiUXRHa1dUM1d2OVBDQk9UeVJiMHZvQSIsImNzcmYiOiJybUdSZHlqZ2VPWHZpMENKOWVXUGtBLXdzSDZqRHBWZ0l2NWp5Q0FGUlZ3In0.ax-zZw.vEU5f3GZdH8wwIzExTr9YU8C834; Secure; HttpOnly; Path=/; SameSite=Strict
+
+== Permisos de instance/ en el sistema de archivos de la entrega ==
+777 andres:andres instance
+777 andres:andres instance/audit.log
+777 andres:andres instance/data.key
+777 andres:andres instance/database.db
+777 andres:andres instance/session.key
+
+== Integridad de SQLite ==
+integrity_check: ok
+foreign_key_check: sin violaciones
+
+== Dependencias instaladas ==
+No broken requirements found.
+
+== Auditoría de dependencias (pip-audit) ==
+The virtual environment was not created successfully because ensurepip is not
+available.  On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.12-venv
+
+You may need to use sudo with that command.  After installing the python3-venv
+package, recreate your virtual environment.
+
+Failing command: /tmp/tmp8nv927tb/bin/python3.12
+
+
+== Usuario del contenedor ==
+uid=999(securetask) gid=999(securetask) groups=999(securetask)
+== Auditoría de dependencias (pip-audit --local) ==
+No known vulnerabilities found

@@ -1,0 +1,37 @@
+<div class="field">
+  <label for="title">Título</label>
+  <input id="title" name="title" required minlength="1" maxlength="100"
+         value="{{ tarea.title if tarea else '' }}">
+</div>
+
+<div class="field">
+  <label for="body">Descripción</label>
+  <textarea id="body" name="body" rows="4" maxlength="1000"
+            placeholder="Detalles, pasos o notas">{{ tarea.body if tarea else '' }}</textarea>
+</div>
+
+<div class="field-grid">
+  <div class="field">
+    <label for="status">Estado</label>
+    <select id="status" name="status">
+      {% for clave, texto in estados.items() %}
+        <option value="{{ clave }}" {% if tarea and tarea.status == clave %}selected{% endif %}>{{ texto }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="priority">Prioridad</label>
+    <select id="priority" name="priority">
+      {% for clave, texto in prioridades.items() %}
+        <option value="{{ clave }}" {% if tarea and tarea.priority == clave %}selected{% endif %}>{{ texto }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="due_date">Fecha límite <span class="hint-inline">(opcional)</span></label>
+    <input id="due_date" name="due_date" type="date"
+           value="{{ tarea.due_date if tarea else '' }}">
+  </div>
+</div>

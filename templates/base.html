@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}SecureTask{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('tasks') if session.uid else url_for('login') }}">
+      <span class="brand-mark" aria-hidden="true">✓</span> SecureTask
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      {% if session.uid %}
+        <a href="{{ url_for('tasks') }}" {% if request.endpoint == 'tasks' %}aria-current="page"{% endif %}>Tareas</a>
+        <a href="{{ url_for('activity') }}" {% if request.endpoint == 'activity' %}aria-current="page"{% endif %}>Actividad</a>
+        <a href="{{ url_for('cuenta') }}" {% if request.endpoint == 'cuenta' %}aria-current="page"{% endif %}>Mi cuenta</a>
+        {% if es_admin %}
+          <a href="{{ url_for('admin_audit') }}" {% if request.endpoint == 'admin_audit' %}aria-current="page"{% endif %}>Administración</a>
+        {% endif %}
+      {% else %}
+        <a href="{{ url_for('login') }}" {% if request.endpoint == 'login' %}aria-current="page"{% endif %}>Ingresar</a>
+        <a href="{{ url_for('register') }}" {% if request.endpoint == 'register' %}aria-current="page"{% endif %}>Crear cuenta</a>
+      {% endif %}
+    </nav>
+
+    <div class="header-tools">
+      <button type="button" class="button button-small button-outline" data-theme-toggle aria-pressed="false">
+        Modo oscuro
+      </button>
+      {% if session.uid %}
+        <form method="post" action="{{ url_for('logout') }}" class="inline-form">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <button type="submit" class="button button-small button-ghost">Salir</button>
+        </form>
+      {% endif %}
+    </div>
+  </header>
+
+  <main id="contenido" class="container" tabindex="-1">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" aria-live="polite">
+          {% for categoria, mensaje in messages %}
+            {% set cat = categoria if categoria in ['success', 'error', 'info'] else 'info' %}
+            <div class="flash flash-{{ cat }}" role="{{ 'alert' if cat == 'error' else 'status' }}">
+              <strong>{{ 'Error' if cat == 'error' else ('Listo' if cat == 'success' else 'Aviso') }}:</strong>
+              {{ mensaje }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>SecureTask · Proyecto académico de Criptografía y Seguridad de la Información.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+responsive registro escritorio 1280: 1280px <= 1280px, sin desborde
+responsive registro móvil 360: 360px <= 360px, sin desborde
+responsive tareas vacío: 1280px <= 1280px, sin desborde
+responsive tareas con datos: 1280px <= 1280px, sin desborde
+contraste modo claro · texto: 14.29:1
+contraste modo claro · enlace: 15.42:1
+contraste modo claro · botón primario: 6.36:1
+contraste modo claro · botón cabecera: 12.4:1
+contraste modo claro · badge pendiente: 8.15:1
+contraste modo claro · badge en progreso: 7.76:1
+contraste modo claro · badge completada: 7.97:1
+contraste modo claro · prioridad alta: 7.87:1
+contraste modo claro · prioridad media: 7.41:1
+contraste modo claro · prioridad baja: 6.69:1
+contraste modo claro · vencida: 7.87:1
+contraste modo claro · flash éxito: 8.01:1
+filtros UI: 1 de 4 tareas (búsqueda + estado + prioridad)
+responsive tareas modo oscuro: 1280px <= 1280px, sin desborde
+contraste modo oscuro · texto: 16.24:1
+contraste modo oscuro · enlace: 14.39:1
+contraste modo oscuro · botón primario: 6.36:1
+contraste modo oscuro · botón cabecera: 13.34:1
+contraste modo oscuro · badge pendiente: 8.15:1
+contraste modo oscuro · badge en progreso: 7.76:1
+contraste modo oscuro · badge completada: 7.97:1
+contraste modo oscuro · prioridad alta: 8.2:1
+contraste modo oscuro · prioridad media: 11.68:1
+contraste modo oscuro · prioridad baja: 8.44:1
+contraste modo oscuro · vencida: 8.2:1
+responsive cuenta: 1280px <= 1280px, sin desborde
+contraste modo claro · texto: 14.29:1
+contraste modo claro · enlace: 6.36:1
+contraste modo claro · texto secundario: 6.69:1
+contraste modo claro · botón primario: 6.36:1
+contraste modo claro · botón cabecera: 12.4:1
+contraste modo claro · badge pendiente: 8.15:1
+contraste modo claro · badge en progreso: 7.76:1
+teclado: primer Tab = saltar al contenido; Enter enfoca main#contenido
+responsive tareas móvil 360: 360px <= 360px, sin desborde
+responsive administración: 1280px <= 1280px, sin desborde
+consola del navegador: sin errores

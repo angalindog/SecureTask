@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · SecureTask{% endblock %}
+{% block content %}
+<section class="card auth-card">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Doble factor</p>
+      <h1>Segundo factor</h1>
+    </div>
+  </header>
+
+  {% if modo == "activar" %}
+    <p>Escanea el código QR con Google Authenticator, Authy o una aplicación TOTP compatible.</p>
+    <div class="qr-wrap">
+      <img src="{{ qr }}" alt="Código QR para configurar la aplicación autenticadora" width="220" height="220">
+    </div>
+    <p class="secret-line">Clave manual: <code>{{ secret }}</code></p>
+    <p class="hint">El segundo factor es opcional. Después de activarlo recibirás códigos de recuperación.</p>
+  {% else %}
+    <p>Introduce el código de 6 dígitos de tu aplicación autenticadora o uno de tus códigos de recuperación.</p>
+  {% endif %}
+
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="code">Código {{ "de 6 dígitos" if modo == "activar" else "TOTP o de recuperación" }}</label>
+      <input id="code" name="code" required maxlength="12" autocomplete="one-time-code"
+             spellcheck="false" {% if modo == "activar" %}inputmode="numeric"{% endif %}>
+      {% if modo != "activar" %}
+        <p class="hint">Formato del código de recuperación: ABCDE-FGHIJ. Cada uno sirve una sola vez.</p>
+      {% endif %}
+    </div>
+    <button type="submit" class="button button-primary">Verificar</button>
+  </form>
+
+  <div class="auth-links">
+    {% if modo == "activar" %}
+      <a href="{{ url_for('cuenta') }}">Cancelar</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Volver al ingreso</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

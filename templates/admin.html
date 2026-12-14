@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Auditoría · SecureTask{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Solo administradores</p>
+    <h1>Panel de auditoría</h1>
+    <p class="subtitle">Máximo 200 eventos. Los filtros se combinan con AND y usan consultas parametrizadas.</p>
+  </div>
+</header>
+
+<form method="get" action="{{ url_for('admin_audit') }}" class="card filters admin-filters">
+  <div class="field">
+    <label for="usuario">Usuario</label>
+    <input id="usuario" name="usuario" maxlength="30" value="{{ filtros.usuario }}"
+           placeholder="Nombre exacto">
+  </div>
+  <div class="field">
+    <label for="evento">Evento</label>
+    <select id="evento" name="evento">
+      <option value="">Todos</option>
+      {% for e in eventos %}
+        <option value="{{ e }}" {% if filtros.evento == e %}selected{% endif %}>{{ e }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="ip">IP</label>
+    <input id="ip" name="ip" maxlength="45" value="{{ filtros.ip }}" placeholder="127.0.0.1">
+  </div>
+  <div class="field">
+    <label for="desde">Desde</label>
+    <input id="desde" name="desde" type="date" value="{{ filtros.desde }}">
+  </div>
+  <div class="field">
+    <label for="hasta">Hasta</label>
+    <input id="hasta" name="hasta" type="date" value="{{ filtros.hasta }}">
+  </div>
+  <div class="filter-actions">
+    <button type="submit" class="button button-primary">Filtrar</button>
+    <a class="button button-outline" href="{{ url_for('admin_audit') }}">Limpiar</a>
+  </div>
+</form>
+
+<div class="results-bar">
+  <p><strong>{{ rows|length }}</strong> evento(s) encontrados.</p>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <caption class="visually-hidden">Eventos de auditoría del sistema</caption>
+    <thead>
+      <tr><th scope="col">Fecha (UTC)</th><th scope="col">Usuario</th><th scope="col">IP</th><th scope="col">Evento</th></tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r.at }}</td>
+          <td>{{ r.username or "—" }}</td>
+          <td>{{ r.ip }}</td>
+          <td><code>{{ r.event }}</code></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">No hay eventos con esos filtros.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

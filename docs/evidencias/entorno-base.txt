@@ -1,0 +1,30 @@
+== Entorno ==
+Python 3.12.3
+Flask 3.1.3
+cryptography 51.0.1
+pyotp 2.12.5
+segno 1.6.6
+pytest 9.2.0
+Werkzeug 3.1.9
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+
+== Evidencia de datos (sin secretos) ==
+usuarios: [{'username': 'admin_demo', 'prefijo_hash': 'scrypt:', 'largo_hash': 162, 'largo_totp_cifrado': None, 'role': 'admin'}, {'username': 'ana_ui', 'prefijo_hash': 'scrypt:', 'largo_hash': 162, 'largo_totp_cifrado': 140, 'role': 'user'}, {'username': 'captcha_ui', 'prefijo_hash': 'scrypt:', 'largo_hash': 162, 'largo_totp_cifrado': None, 'role': 'user'}, {'username': 'captcha_foto', 'prefijo_hash': 'scrypt:', 'largo_hash': 162, 'largo_totp_cifrado': None, 'role': 'user'}]
+tareas (prefijo del título cifrado):
+  {'id': 1, 'prefijo_titulo': 'gAAAAABrH7BC', 'status': 'pendiente', 'priority': 'alta', 'due_date': '2026-12-18'}
+  {'id': 2, 'prefijo_titulo': 'gAAAAABrH7BD', 'status': 'en_progreso', 'priority': 'media', 'due_date': '2026-12-15'}
+  {'id': 3, 'prefijo_titulo': 'gAAAAABrH7BF', 'status': 'completada', 'priority': 'baja', 'due_date': '2026-12-10'}
+  {'id': 4, 'prefijo_titulo': 'gAAAAABrH7BG', 'status': 'pendiente', 'priority': 'alta', 'due_date': '2026-12-01'}
+sesiones (id = SHA-256, nunca el sid en claro):
+  {'largo_hash_sid': 64, 'revoked': 1}
+  {'largo_hash_sid': 64, 'revoked': 0}
+  {'largo_hash_sid': 64, 'revoked': 1}
+códigos de recuperación (hash y uso):
+  {'largo_hash': 64, 'used': 1}
+  {'largo_hash': 64, 'used': 1}
+  {'largo_hash': 64, 'used': 0}
+columnas migradas en users: ['id', 'username', 'password', 'totp', 'totp_last', 'fails', 'locked', 'role']
+columnas migradas en tasks: ['id', 'user_id', 'title', 'body', 'status', 'priority', 'due_date', 'created_at', 'updated_at']
+tablas: ['audit', 'login_attempts', 'recovery_codes', 'sessions', 'tasks', 'users']
+eventos de auditoría: ['2fa_activado', '2fa_fallido', 'admin_consulta', 'autenticacion_fallida', 'clave_cambiada', 'login_2fa_ok', 'login_2fa_recuperacion', 'login_ok', 'logout', 'registro', 'tarea_creada']
+intentos de login registrados: 3

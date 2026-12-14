@@ -1,0 +1,51 @@
+== docker run ==
+c45a9ec2f11be4c8b81716160076a85c77db3e202024c4e4b2496a5a85fdd96f
+== estado ==
+Up 6 seconds 0.0.0.0:5050->5000/tcp, [::]:5050->5000/tcp
+== cabeceras HTTPS ==
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Mon, 14 Dec 2026 09:10:14 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2613
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=31536000
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Cache-Control: no-store
+== admin en el contenedor ==
+Administrador creado.
+Ingresa en https://127.0.0.1:5000/ con esas credenciales.
+== login real contra el contenedor ==
+login 200 https://127.0.0.1:5050/tareas
+admin 200 https://127.0.0.1:5050/admin/auditoria | filas audit 1
+tareas 200 https://127.0.0.1:5050/tareas | titulo Mis tareas
+== docker compose config (validación) ==
+name: securetask
+services:
+  securetask:
+    build:
+      context: D:\Almacenamiento_W\Descargas\cripto\Proyecto\SecureTask
+      dockerfile: Dockerfile
+    container_name: securetask-demo
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 5000
+        published: "5000"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: volume
+        source: securetask_instance
+        target: /app/instance
+        volume: {}
+networks:
+  default:
+    name: securetask_default
+volumes:
+  securetask_instance:
+    name: securetask_securetask_instance

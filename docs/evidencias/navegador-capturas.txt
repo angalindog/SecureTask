@@ -1,0 +1,5 @@
+responsive ingreso 1280: 1280px <= 1280px
+responsive segundo factor 1280: 1280px <= 1280px
+captcha mostrado: Verificación humana: ¿Cuánto es 8 + 8?
+responsive captcha 1280: 1280px <= 1280px
+responsive captcha móvil 360: 360px <= 360px

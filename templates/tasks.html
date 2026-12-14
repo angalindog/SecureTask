@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Mis tareas · SecureTask{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Panel personal</p>
+    <h1>Mis tareas</h1>
+    <p class="subtitle">Tus títulos y descripciones se guardan cifrados en la base de datos.</p>
+  </div>
+</header>
+
+<section class="stats" aria-label="Resumen de tareas">
+  <div class="stat"><span class="stat-number">{{ stats.total }}</span><span>Total</span></div>
+  <div class="stat"><span class="stat-number">{{ stats.pendiente }}</span><span>Pendientes</span></div>
+  <div class="stat"><span class="stat-number">{{ stats.en_progreso }}</span><span>En progreso</span></div>
+  <div class="stat"><span class="stat-number">{{ stats.completada }}</span><span>Completadas</span></div>
+</section>
+
+<form method="get" action="{{ url_for('tasks') }}" class="card filters" role="search">
+  <div class="field field-search">
+    <label for="q">Buscar</label>
+    <input id="q" name="q" type="search" maxlength="100" value="{{ q }}"
+           placeholder="Título o descripción">
+  </div>
+  <div class="field">
+    <label for="filtro-estado">Estado</label>
+    <select id="filtro-estado" name="estado">
+      <option value="">Todos</option>
+      {% for clave, texto in estados.items() %}
+        <option value="{{ clave }}" {% if estado == clave %}selected{% endif %}>{{ texto }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="filtro-prioridad">Prioridad</label>
+    <select id="filtro-prioridad" name="prioridad">
+      <option value="">Todas</option>
+      {% for clave, texto in prioridades.items() %}
+        <option value="{{ clave }}" {% if prioridad == clave %}selected{% endif %}>{{ texto }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="orden">Orden</label>
+    <select id="orden" name="orden">
+      <option value="recientes" {% if orden == 'recientes' %}selected{% endif %}>Más recientes</option>
+      <option value="limite" {% if orden == 'limite' %}selected{% endif %}>Fecha límite</option>
+      <option value="prioridad" {% if orden == 'prioridad' %}selected{% endif %}>Prioridad</option>
+    </select>
+  </div>
+  <div class="filter-actions">
+    <button type="submit" class="button button-primary">Filtrar</button>
+    <a class="button button-outline" href="{{ url_for('tasks') }}">Limpiar</a>
+  </div>
+</form>
+
+<details class="card create-panel" {% if total == 0 %}open{% endif %}>
+  <summary>Nueva tarea</summary>
+  <form method="post" action="{{ url_for('tasks') }}" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    {% include "_task_fields.html" %}
+    <button type="submit" class="button button-primary">Crear tarea</button>
+  </form>
+</details>
+
+<div class="results-bar">
+  <p>Mostrando <strong>{{ mostrando }}</strong> de <strong>{{ total }}</strong> tareas.</p>
+</div>
+
+<section class="task-grid" aria-label="Lista de tareas">
+  {% for t in tareas %}
+    <article class="task-card {% if t.vencida %}is-overdue{% endif %}">
+      <header class="task-head">
+        <h2>{{ t.title }}</h2>
+        <span class="badge badge-{{ t.status }}">{{ estados[t.status] }}</span>
+      </header>
+      {% if t.body %}<p class="task-body">{{ t.body }}</p>{% endif %}
+      <dl class="task-meta">
+        <div>
+          <dt>Prioridad</dt>
+          <dd><span class="priority priority-{{ t.priority }}">{{ prioridades[t.priority] }}</span></dd>
+        </div>
+        <div>
+          <dt>Fecha límite</dt>
+          <dd>
+            {% if t.due_date %}
+              <time datetime="{{ t.due_date }}">{{ t.due_texto }}</time>
+              {% if t.vencida %}<span class="overdue-text">Vencida</span>{% endif %}
+            {% else %}
+              <span class="muted">Sin fecha</span>
+            {% endif %}
+          </dd>
+        </div>
+      </dl>
+      <div class="task-actions">
+        <a class="button button-small button-outline" href="{{ url_for('edit', tid=t.id) }}">Editar</a>
+        <form method="post" action="{{ url_for('delete', tid=t.id) }}"
+              class="inline-form" data-confirm="¿Eliminar la tarea «{{ t.title }}»?">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <button type="submit" class="button button-small button-danger">Eliminar</button>
+        </form>
+      </div>
+    </article>
+  {% else %}
+    <div class="card empty-state">
+      {% if total == 0 %}
+        <h2>Aún no tienes tareas</h2>
+        <p>Abre «Nueva tarea» y crea la primera.</p>
+      {% else %}
+        <h2>Sin coincidencias</h2>
+        <p>Prueba con otra búsqueda o limpia los filtros.</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+</section>
+{% endblock %}

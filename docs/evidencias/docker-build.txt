@@ -1,0 +1,182 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 932B done
+#1 DONE 0.9s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 3.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 151B done
+#3 DONE 0.9s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.5s done
+#5 ...
+
+#4 [internal] load build context
+#4 transferring context: 87.72kB 0.0s done
+#4 DONE 2.7s
+
+#5 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 DONE 4.4s
+
+#5 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.2s
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0B / 12.12MB 0.2s
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 2.10MB / 12.12MB 0.5s
+#5 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0B / 1.29MB 0.2s
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 3.15MB / 12.12MB 0.6s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.1s
+#5 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 1.9s done
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 5.24MB / 12.12MB 0.7s
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 6.29MB / 12.12MB 0.9s
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 7.34MB / 12.12MB 1.0s
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 8.39MB / 12.12MB 1.2s
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 9.44MB / 12.12MB 1.3s
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 10.49MB / 12.12MB 1.5s
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 1.6s
+#5 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 1.5s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 2.10MB / 29.84MB 1.5s
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 2.1s done
+#5 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 2.0s done
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 4.19MB / 29.84MB 1.9s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 6.29MB / 29.84MB 2.2s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 8.39MB / 29.84MB 2.4s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 10.49MB / 29.84MB 2.7s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 12.58MB / 29.84MB 2.8s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 14.68MB / 29.84MB 3.1s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 16.78MB / 29.84MB 3.4s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 18.87MB / 29.84MB 3.6s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 20.97MB / 29.84MB 3.7s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 24.12MB / 29.84MB 4.0s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 26.21MB / 29.84MB 4.3s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 4.5s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 5.1s done
+#5 DONE 11.8s
+
+#5 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 1.4s done
+#5 DONE 13.2s
+
+#5 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+#5 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.7s done
+#5 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+#5 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 1.0s done
+#5 DONE 14.8s
+
+#5 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233
+#5 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 0.5s done
+#5 DONE 15.4s
+
+#6 [2/9] WORKDIR /app
+#6 DONE 4.8s
+
+#7 [3/9] RUN groupadd --system securetask     && useradd --system --gid securetask --home-dir /app --no-create-home securetask
+#7 DONE 4.1s
+
+#8 [4/9] COPY requirements.txt .
+#8 DONE 1.9s
+
+#9 [5/9] RUN pip install --no-cache-dir -r requirements.txt
+#9 3.892 Collecting Flask<4,>=3.0 (from -r requirements.txt (line 1))
+#9 4.052   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#9 4.375 Collecting cryptography>=42 (from -r requirements.txt (line 2))
+#9 4.397   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+#9 4.437 Collecting pyotp<3,>=2.9 (from -r requirements.txt (line 3))
+#9 4.468   Downloading pyotp-2.12.5-py3-none-any.whl.metadata (14 kB)
+#9 4.552 Collecting pytest>=8 (from -r requirements.txt (line 4))
+#9 4.585   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#9 4.623 Collecting segno>=1.6 (from -r requirements.txt (line 5))
+#9 4.663   Downloading segno-1.6.6-py3-none-any.whl.metadata (7.7 kB)
+#9 4.693 Collecting blinker>=1.9.0 (from Flask<4,>=3.0->-r requirements.txt (line 1))
+#9 4.728   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#9 4.774 Collecting click>=8.1.3 (from Flask<4,>=3.0->-r requirements.txt (line 1))
+#9 4.798   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 4.823 Collecting itsdangerous>=2.2.0 (from Flask<4,>=3.0->-r requirements.txt (line 1))
+#9 4.857   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#9 4.897 Collecting jinja2>=3.1.2 (from Flask<4,>=3.0->-r requirements.txt (line 1))
+#9 4.923   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 5.007 Collecting markupsafe>=2.1.1 (from Flask<4,>=3.0->-r requirements.txt (line 1))
+#9 5.039   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#9 5.091 Collecting werkzeug>=3.1.0 (from Flask<4,>=3.0->-r requirements.txt (line 1))
+#9 5.119   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#9 5.248 Collecting cffi>=2.0.0 (from cryptography>=42->-r requirements.txt (line 2))
+#9 5.274   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#9 5.307 Collecting iniconfig>=2 (from pytest>=8->-r requirements.txt (line 4))
+#9 5.344   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#9 5.378 Collecting packaging>=24 (from pytest>=8->-r requirements.txt (line 4))
+#9 5.418   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#9 5.460 Collecting pluggy<2,>=1.6 (from pytest>=8->-r requirements.txt (line 4))
+#9 5.482   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#9 5.536 Collecting pygments>=2.15 (from pytest>=8->-r requirements.txt (line 4))
+#9 5.559   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#9 5.598 Collecting pycparser (from cffi>=2.0.0->cryptography>=42->-r requirements.txt (line 2))
+#9 5.628   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#9 5.678 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#9 5.743 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+#9 6.316    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 8.8 MB/s eta 0:00:00
+#9 6.339 Downloading pyotp-2.12.5-py3-none-any.whl (17 kB)
+#9 6.368 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#9 6.458 Downloading segno-1.6.6-py3-none-any.whl (76 kB)
+#9 6.512 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#9 6.544 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#9 6.603 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 6.643 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#9 6.686 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#9 6.715 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 6.758 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#9 6.794 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#9 6.830 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#9 6.863 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#9 7.013    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 8.3 MB/s eta 0:00:00
+#9 7.035 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#9 7.090 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#9 7.668 Installing collected packages: segno, pyotp, pygments, pycparser, pluggy, packaging, markupsafe, itsdangerous, iniconfig, click, blinker, werkzeug, pytest, jinja2, cffi, Flask, cryptography
+#9 12.71 Successfully installed Flask-3.1.3 blinker-1.9.0 cffi-2.1.1 click-8.5.1 cryptography-51.0.1 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 pluggy-1.7.0 pycparser-3.12 pygments-2.21.0 pyotp-2.12.5 pytest-9.2.0 segno-1.6.6 werkzeug-3.1.9
+#9 12.71 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 12.86 
+#9 12.86 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#9 12.86 [notice] To update, run: pip install --upgrade pip
+#9 DONE 14.6s
+
+#10 [6/9] COPY app.py security.py ./
+#10 DONE 1.9s
+
+#11 [7/9] COPY templates ./templates
+#11 DONE 1.7s
+
+#12 [8/9] COPY static ./static
+#12 DONE 1.6s
+
+#13 [9/9] RUN mkdir -p /app/instance     && chown -R securetask:securetask /app
+#13 DONE 4.1s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 23.2s done
+#14 exporting manifest sha256:46960e4cd9641c0606098b692351401be2484b714a129468a0a630b5d1737ef5
+#14 exporting manifest sha256:46960e4cd9641c0606098b692351401be2484b714a129468a0a630b5d1737ef5 3.3s done
+#14 exporting config sha256:1fa3d2d796664ee447724a246e49a1276236e589685a337b3f2e658a913544f2
+#14 exporting config sha256:1fa3d2d796664ee447724a246e49a1276236e589685a337b3f2e658a913544f2 2.9s done
+#14 exporting attestation manifest sha256:763b489d0c9282250df17298ef4d7a86720bbbbcfd114cb997b66ab6cf5159e0
+#14 exporting attestation manifest sha256:763b489d0c9282250df17298ef4d7a86720bbbbcfd114cb997b66ab6cf5159e0 0.9s done
+#14 exporting manifest list sha256:21076dd8d02fa9ac1f441153436add4ff91d6968491756c26a2a24a75d957f94
+#14 exporting manifest list sha256:21076dd8d02fa9ac1f441153436add4ff91d6968491756c26a2a24a75d957f94 0.5s done
+#14 naming to docker.io/library/securetask-demo:latest
+#14 naming to docker.io/library/securetask-demo:latest 0.1s done
+#14 unpacking to docker.io/library/securetask-demo:latest
+#14 unpacking to docker.io/library/securetask-demo:latest 4.3s done
+#14 DONE 36.5s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/t6bom9bcdj00ll91wjhs07sj3

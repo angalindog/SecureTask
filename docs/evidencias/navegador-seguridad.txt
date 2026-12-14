@@ -1,0 +1,12 @@
+navegador 2FA: activación correcta y 10 códigos de recuperación mostrados
+navegador 2FA: el mismo código TOTP reutilizado fue rechazado
+navegador 2FA: el código del paso siguiente permitió entrar
+navegador 2FA: código de recuperación aceptado
+navegador 2FA: el código de recuperación ya usado fue rechazado
+navegador cuenta: cambio de contraseña autenticado correcto
+navegador cuenta: la clave anterior falla y la nueva funciona
+CAPTCHA iter 0: captcha=0 ['Error: Credenciales inválidas o cuenta bloqueada temporalmente.']
+CAPTCHA iter 1: captcha=0 ['Error: Credenciales inválidas o cuenta bloqueada temporalmente.']
+CAPTCHA iter 2: captcha=1 ['Error: Credenciales inválidas o cuenta bloqueada temporalmente.']
+navegador CAPTCHA: mostrado tras 3 fallos
+navegador CAPTCHA: resuelto y login correcto

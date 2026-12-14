@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Mi cuenta · SecureTask{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Cuenta: {{ usuario.username }}</p>
+    <h1>Mi cuenta</h1>
+    <p class="subtitle">Gestiona tu contraseña, el segundo factor y las sesiones abiertas.</p>
+  </div>
+</header>
+
+<section class="card">
+  <h2>Segundo factor (2FA)</h2>
+  {% if usuario.totp %}
+    <p><span class="badge badge-completada">Activo</span> Tu cuenta pide un código TOTP al ingresar.</p>
+    <p>Te quedan <strong>{{ codigos_restantes }}</strong> códigos de recuperación sin usar.</p>
+    <form method="post" action="{{ url_for('regenerar_codigos') }}" class="stack compact">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <div class="field">
+        <label for="clave-codigos">Contraseña actual para generar códigos nuevos</label>
+        <div class="password-field">
+          <input id="clave-codigos" name="actual" type="password" required maxlength="128"
+                 autocomplete="current-password">
+          <button type="button" class="button button-small button-outline"
+                  data-toggle-password data-target="clave-codigos" aria-pressed="false">Mostrar</button>
+        </div>
+      </div>
+      <button type="submit" class="button button-outline">Regenerar los 10 códigos</button>
+    </form>
+  {% else %}
+    <p><span class="badge badge-pendiente">Inactivo</span> El segundo factor es opcional, pero muy recomendable.</p>
+    <a class="button button-primary" href="{{ url_for('enable_2fa') }}">Activar segundo factor</a>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Cambiar contraseña</h2>
+  <form method="post" action="{{ url_for('cambiar_clave') }}" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="clave-actual">Contraseña actual</label>
+      <div class="password-field">
+        <input id="clave-actual" name="actual" type="password" required maxlength="128"
+               autocomplete="current-password">
+        <button type="button" class="button button-small button-outline"
+                data-toggle-password data-target="clave-actual" aria-pressed="false">Mostrar</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="clave-nueva">Nueva contraseña</label>
+      <div class="password-field">
+        <input id="clave-nueva" name="nueva" type="password" required minlength="12"
+               maxlength="128" autocomplete="new-password" data-strength-input>
+        <button type="button" class="button button-small button-outline"
+                data-toggle-password data-target="clave-nueva" aria-pressed="false">Mostrar</button>
+      </div>
+      <div class="strength" data-strength-meter hidden>
+        <div class="strength-bar"><span class="strength-fill" data-strength-fill></span></div>
+        <p class="hint" data-strength-text aria-live="polite">Mínimo 12 caracteres.</p>
+      </div>
+    </div>
+    <div class="field">
+      <label for="clave-confirmar">Confirmar nueva contraseña</label>
+      <div class="password-field">
+        <input id="clave-confirmar" name="confirmar" type="password" required minlength="12"
+               maxlength="128" autocomplete="new-password">
+        <button type="button" class="button button-small button-outline"
+                data-toggle-password data-target="clave-confirmar" aria-pressed="false">Mostrar</button>
+      </div>
+    </div>
+    <button type="submit" class="button button-primary">Cambiar contraseña</button>
+    <p class="hint">Al cambiarla se cierran las demás sesiones. Los enlaces de recuperación anteriores dejan de servir.</p>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Sesiones abiertas</h2>
+  <p class="hint">Máximo 15 minutos de inactividad. Puedes revocar cualquier sesión desde aquí.</p>
+  <ul class="session-list">
+    {% for s in sesiones %}
+      <li class="session-item">
+        <div>
+          <p>
+            {% if s.actual %}<span class="badge badge-en_progreso">Esta sesión</span>{% else %}<span class="badge">Sesión</span>{% endif %}
+            <strong>{{ s.ip }}</strong>
+          </p>
+          <p class="hint">Creada: {{ s.creada }} · Última actividad: {{ s.vista }}</p>
+          <p class="hint">Navegador: {{ s.agente }}</p>
+        </div>
+        <form method="post" action="{{ url_for('revocar_sesion', sid=s.id) }}"
+              data-confirm="{{ '¿Cerrar esta sesión y salir?' if s.actual else '¿Revocar esta sesión?' }}">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <button type="submit" class="button button-small {{ 'button-danger' if s.actual else 'button-outline' }}">
+            {{ 'Cerrar y salir' if s.actual else 'Revocar' }}
+          </button>
+        </form>
+      </li>
+    {% else %}
+      <li class="hint">No hay sesiones activas registradas.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

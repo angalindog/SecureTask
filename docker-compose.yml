@@ -1,0 +1,14 @@
+services:
+  securetask:
+    build: .
+    container_name: securetask-demo
+    ports:
+      - "5000:5000"
+    volumes:
+      - securetask_instance:/app/instance
+    restart: unless-stopped
+    # El certificado es autofirmado; el navegador advertirá. Es esperado.
+    # Dentro del contenedor escucha en 0.0.0.0; fuera solo se mapea el puerto.
+
+volumes:
+  securetask_instance:

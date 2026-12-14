@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Actividad · SecureTask{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Trazabilidad</p>
+    <h1>Actividad de tu cuenta</h1>
+    <p class="subtitle">Últimos 30 eventos. No se guardan contraseñas, códigos ni secretos TOTP.</p>
+  </div>
+</header>
+
+<div class="card table-wrap">
+  {% if rows %}
+    <table>
+      <caption class="visually-hidden">Eventos de auditoría de tu cuenta</caption>
+      <thead>
+        <tr><th scope="col">Fecha (UTC)</th><th scope="col">IP</th><th scope="col">Evento</th></tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+          <tr>
+            <td>{{ r.at }}</td>
+            <td>{{ r.ip }}</td>
+            <td>{{ r.event|replace("_", " ") }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="empty-state">Todavía no hay eventos.</p>
+  {% endif %}
+</div>
+{% endblock %}

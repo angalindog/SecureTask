@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+build/
+dist/
+*.egg-info/
+
+# Secretos y datos locales (CRÍTICO)
+instance/
+.env
+*.key
+*.db
+*.log
+
+# Pruebas y herramientas
+.pytest_cache/
+.coverage
+htmlcov/
+.playwright/
+
+# IDEs y SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Entornos virtuales con otros nombres habituales
+venv/
+env/
+
+# Artefactos generados y temporales
+docs/informe.html
+.tmp-lo/

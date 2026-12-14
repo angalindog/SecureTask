@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Códigos de recuperación · SecureTask{% endblock %}
+{% block content %}
+<section class="card">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Guárdalos fuera del equipo</p>
+      <h1>Códigos de recuperación</h1>
+    </div>
+  </header>
+
+  <div class="flash flash-error" role="alert">
+    <strong>Importante:</strong> estos 10 códigos se muestran una sola vez. Cada uno permite entrar sin la app TOTP y queda inutilizado al usarse.
+  </div>
+
+  <ul class="codes" aria-label="Códigos de recuperación">
+    {% for codigo in codigos %}
+      <li><code>{{ codigo }}</code></li>
+    {% endfor %}
+  </ul>
+
+  <div class="actions">
+    <button type="button" class="button button-primary" data-print>Imprimir o guardar en PDF</button>
+    <a class="button button-outline" href="{{ url_for('cuenta') }}">Ir a mi cuenta</a>
+  </div>
+  <p class="hint">Si pierdes todos los códigos, puedes generar otros desde Mi cuenta confirmando tu contraseña actual.</p>
+</section>
+{% endblock %}

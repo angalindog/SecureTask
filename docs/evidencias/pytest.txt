@@ -1,2 +1,46 @@
-...................................                                      [100%]
-35 passed in 15.74s
+$ python -m pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- SecureTask/.venv/bin/python
+rootdir: SecureTask
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 36 items
+
+tests/test_hardening.py::test_totp_no_se_puede_reutilizar PASSED         [  2%]
+tests/test_hardening.py::test_codigos_recuperacion_un_solo_uso_y_hash PASSED [  5%]
+tests/test_hardening.py::test_captcha_tras_tres_fallos_y_respuesta_solo_servidor PASSED [  8%]
+tests/test_hardening.py::test_cambio_clave_revoca_otras_sesiones PASSED  [ 11%]
+tests/test_hardening.py::test_revocar_sesion_en_servidor_y_ajena_404 PASSED [ 13%]
+tests/test_hardening.py::test_sesion_expira_por_inactividad PASSED       [ 16%]
+tests/test_hardening.py::test_rotacion_de_sesion_al_entrar PASSED        [ 19%]
+tests/test_hardening.py::test_reset_revoca_sesiones_y_token_un_solo_uso PASSED [ 22%]
+tests/test_hardening.py::test_cambio_clave_invalida_enlace_de_recuperacion PASSED [ 25%]
+tests/test_hardening.py::test_admin_panel_403_y_filtros_seguros PASSED   [ 27%]
+tests/test_hardening.py::test_tareas_filtros_metadatos_y_validacion PASSED [ 30%]
+tests/test_hardening.py::test_migracion_de_base_antigua PASSED           [ 33%]
+tests/test_hardening.py::test_claves_privadas_y_separadas PASSED         [ 36%]
+tests/test_hardening.py::test_error_500_no_filtra_detalles PASSED        [ 38%]
+tests/test_hardening.py::test_mensajes_genericos_contra_enumeracion PASSED [ 41%]
+tests/test_hardening.py::test_csp_sin_inline_y_cookie_host PASSED        [ 44%]
+tests/test_hardening.py::test_cabeceras_del_laboratorio_aislamiento_y_server PASSED [ 47%]
+tests/test_hardening.py::test_secreto_totp_pendiente_no_viaja_en_claro PASSED [ 50%]
+tests/test_hardening.py::test_logout_y_revocacion_de_la_sesion_actual PASSED [ 52%]
+tests/test_hardening.py::test_revocar_sesion_actual_cierra_el_cookie PASSED [ 55%]
+tests/test_hardening.py::test_regenerar_codigos_invalida_los_anteriores PASSED [ 58%]
+tests/test_hardening.py::test_xss_se_escapa_en_el_panel PASSED           [ 61%]
+tests/test_hardening.py::test_registro_duplicado_no_confirma_existencia PASSED [ 63%]
+tests/test_hardening.py::test_paso_2fa_caduca PASSED                     [ 66%]
+tests/test_security.py::test_cp01_hash PASSED                            [ 69%]
+tests/test_security.py::test_cp02_validacion PASSED                      [ 72%]
+tests/test_security.py::test_cp03_sql_injection PASSED                   [ 75%]
+tests/test_security.py::test_cp04_control_acceso PASSED                  [ 77%]
+tests/test_security.py::test_cp05_csrf PASSED                            [ 80%]
+tests/test_security.py::test_cp06_bloqueo PASSED                         [ 83%]
+tests/test_security.py::test_cp07_2fa PASSED                             [ 86%]
+tests/test_security.py::test_cp08_cifrado_en_reposo PASSED               [ 88%]
+tests/test_security.py::test_cp09_cabeceras PASSED                       [ 91%]
+tests/test_security.py::test_cp10_auditoria PASSED                       [ 94%]
+tests/test_security.py::test_cp11_recuperacion_un_solo_uso PASSED        [ 97%]
+tests/test_security.py::test_cp12_limite_por_ip PASSED                   [100%]
+
+============================= 36 passed in 15.76s ==============================

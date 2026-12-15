@@ -1,0 +1,6 @@
+$ pip-audit   (dentro de la imagen securetask:lab)
+pip  25.0.1  PYSEC-2026-196  26.1.2
+pip  25.0.1  PYSEC-2026-2875 26.1
+pip  25.0.1  PYSEC-2026-2876 26.1
+pip  25.0.1  PYSEC-2026-3721 26.2
+pip  25.0.1  PYSEC-2026-3721 26.2.0

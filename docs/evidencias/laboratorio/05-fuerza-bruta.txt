@@ -1,0 +1,9 @@
+$ python lab_cliente.py fuerza_bruta
+   intento 1: 123456789012             -> 200 Error: Credenciales inválidas o cuenta bloqueada temporalmente.
+   intento 2: contraseña123            -> 200 Error: Credenciales inválidas o cuenta bloqueada temporalmente.
+   intento 3: ana_lab2026!             -> 200 Error: Credenciales inválidas o cuenta bloqueada temporalmente.
+   intento 4: Ana-Lab-2025             -> 200 Error: Credenciales inválidas o cuenta bloqueada temporalmente. CAPTCHA resuelto
+   intento 5: Diciembre2026            -> 200 Error: Credenciales inválidas o cuenta bloqueada temporalmente. CAPTCHA resuelto
+   intento 6: ana_lab_ana_lab          -> 200 Error: Credenciales inválidas o cuenta bloqueada temporalmente. CAPTCHA resuelto
+   intento 7: SecureTask2026           -> 200 Error: Credenciales inválidas o cuenta bloqueada temporalmente. CAPTCHA resuelto
+   intento 8: Ana-Lab-Diciembre-2026   -> 200 Error: Credenciales inválidas o cuenta bloqueada temporalmente. CAPTCHA resuelto

@@ -1,0 +1,23 @@
+$ tshark -d tcp.port==5000,tls -r captura-login.pcap -q -z io,phs
+frame                                    frames:53 bytes:30229
+  eth                                    frames:53 bytes:30229
+    ip                                   frames:53 bytes:30229
+      tcp                                frames:53 bytes:30229
+        tls                              frames:26 bytes:28435
+===================================================================
+
+$ tshark ... -Y "tls.handshake.type==1 || tls.handshake.type==2" (ClientHello / ServerHello)
+frame.number	ip.src	tls.handshake.type	tls.handshake.extensions.supported_version	tls.handshake.ciphersuite	tls.handshake.extensions_key_share_group
+4	172.19.0.3	1	0x0304,0x0303	0x1302,0x1303,0x1301,0xc02c,0xc030,0xc02b,0xc02f,0xcca9,0xcca8,0xc024,0xc028,0xc023,0xc027,0x009f,0x009e,0x006b,0x0067	4588,29
+6	172.19.0.2	2	0x0304	0x1302	4588
+20	172.19.0.3	1	0x0304,0x0303	0x1302,0x1303,0x1301,0xc02c,0xc030,0xc02b,0xc02f,0xcca9,0xcca8,0xc024,0xc028,0xc023,0xc027,0x009f,0x009e,0x006b,0x0067	4588,29
+22	172.19.0.2	2	0x0304	0x1302	4588
+41	172.19.0.3	1	0x0304,0x0303	0x1302,0x1303,0x1301,0xc02c,0xc030,0xc02b,0xc02f,0xcca9,0xcca8,0xc024,0xc028,0xc023,0xc027,0x009f,0x009e,0x006b,0x0067	4588,29
+43	172.19.0.2	2	0x0304	0x1302	4588
+
+$ tshark ... -Y tls.app_data | wc -l   # registros cifrados (Application Data)
+23
+$ tshark ... -Y http | wc -l      # peticiones HTTP legibles
+0
+$ buscar la contraseña "Beto-Lab-Diciembre-2026" en los bytes capturados
+apariciones: 0 | usuario beto_lab: 0

@@ -1,0 +1,2 @@
+$ python lab_cliente.py rafaga
+   25 POST al login en 03:57:13: primer 429 en el intento 21

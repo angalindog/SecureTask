@@ -1,0 +1,25 @@
+$ curl -sk -D - -o /dev/null https://securetask:5000/
+HTTP/1.1 200 OK
+Server: SecureTask
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+
+$ nmap -sV -p 5000 securetask
+PORT     STATE SERVICE   VERSION
+5000/tcp open  ssl/upnp?
+
+$ docker exec securetask sh -c "touch /app/app.py"
+touch: cannot touch '/app/app.py': Permission denied
+código de salida: 1
+$ docker exec securetask stat -c "%A %a %U %n" /app/app.py /app/instance /app/instance/*
+-rw-rw-r-- 664 root /app/app.py
+drwx------ 700 securetask /app/instance
+-rw------- 600 securetask /app/instance/audit.log
+-rw------- 600 securetask /app/instance/data.key
+-rw------- 600 securetask /app/instance/database.db
+-rw------- 600 securetask /app/instance/session.key
+
+$ pip-audit   (imagen corregida)
+pip 26.3.1
+No known vulnerabilities found

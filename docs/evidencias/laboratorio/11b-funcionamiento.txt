@@ -1,0 +1,9 @@
+$ python lab_cliente.py poblar && python lab_cliente.py login   (la app sigue funcionando)
+registro ana_lab: 200 Listo: Cuenta creada. Ya puedes ingresar.
+  ingreso ana_lab: 200 (ve sus tareas)
+  tarea 'Pagar la matrícula': 200 Listo: Tarea creada.
+  tarea 'Revisar notas del parcial': 200 Listo: Tarea creada.
+registro beto_lab: 200 Listo: Cuenta creada. Ya puedes ingresar.
+  ingreso beto_lab: 200 (ve sus tareas)
+  tarea 'Comprar regalo de cumpleaños': 200 Listo: Tarea creada.
+ingreso de beto_lab: 200 (ve sus tareas)

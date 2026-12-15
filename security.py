@@ -86,4 +86,8 @@ def headers(resp):
     resp.headers["Strict-Transport-Security"] = "max-age=31536000"
     resp.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     resp.headers["Cache-Control"] = "no-store"
+    # Hallazgo del laboratorio (ZAP): aislar la página de otros orígenes.
+    resp.headers["Cross-Origin-Opener-Policy"] = "same-origin"
+    resp.headers["Cross-Origin-Resource-Policy"] = "same-origin"
+    resp.headers["Cross-Origin-Embedder-Policy"] = "require-corp"
     return resp

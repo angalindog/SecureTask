@@ -1,0 +1,40 @@
+$ nmap -p 5000 --script ssl-enum-ciphers,ssl-cert securetask
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-12-15 03:46 +0000
+Nmap scan report for securetask (172.19.0.2)
+Host is up (0.000033s latency).
+rDNS record for 172.19.0.2: securetask.seclab
+
+PORT     STATE SERVICE
+5000/tcp open  upnp
+| ssl-cert: Subject: commonName=*/organizationName=Dummy Certificate
+| Subject Alternative Name: DNS:*, DNS:*.*
+| Issuer: commonName=*/organizationName=Dummy Certificate
+| Public Key type: rsa
+| Public Key bits: 2048
+| Signature Algorithm: sha256WithRSAEncryption
+| Not valid before: 2026-12-15T03:46:24
+| Not valid after:  2027-12-15T03:46:24
+| MD5:     4016 0413 7e5b 6394 1a11 b1a3 b19d fe65
+| SHA-1:   ea1f e75f 7a6a 0c10 ee58 d906 793c 9acc 5d5e 91d0
+|_SHA-256: cc93 1572 b675 1bec 059b 85d2 5f11 a53e 4c99 1a31 7874 7df4 ff9a 8d4f 4ef7 db3c
+| ssl-enum-ciphers: 
+|   TLSv1.2: 
+|     ciphers: 
+|       TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (ecdh_x25519) - A
+|       TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (ecdh_x25519) - A
+|       TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 (ecdh_x25519) - A
+|       TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384 (ecdh_x25519) - A
+|       TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256 (ecdh_x25519) - A
+|     compressors: 
+|       NULL
+|     cipher preference: server
+|   TLSv1.3: 
+|     ciphers: 
+|       TLS_AKE_WITH_AES_256_GCM_SHA384 (X25519MLKEM768) - A
+|       TLS_AKE_WITH_CHACHA20_POLY1305_SHA256 (X25519MLKEM768) - A
+|       TLS_AKE_WITH_AES_128_GCM_SHA256 (X25519MLKEM768) - A
+|     cipher preference: server
+|_  least strength: A
+MAC Address: 16:50:56:E6:7D:DD (Unknown)
+
+Nmap done: 1 IP address (1 host up) scanned in 0.74 seconds

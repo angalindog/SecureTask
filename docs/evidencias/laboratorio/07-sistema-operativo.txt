@@ -1,0 +1,19 @@
+$ docker exec securetask id
+uid=999(securetask) gid=999(securetask) groups=999(securetask)
+$ docker exec securetask grep -E "^(Name|Uid|Gid|CapEff)" /proc/1/status
+Name:	python
+Uid:	999	999	999	999
+Gid:	999	999	999	999
+CapEff:	0000000000000000
+$ docker exec securetask stat -c "%A %a %U %n" /app/instance /app/instance/*
+drwx------ 700 securetask /app/instance
+-rw------- 600 securetask /app/instance/audit.log
+-rw------- 600 securetask /app/instance/data.key
+-rw------- 600 securetask /app/instance/database.db
+-rw------- 600 securetask /app/instance/session.key
+$ ss -tlnp   (dentro del contenedor)
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      128          0.0.0.0:5000       0.0.0.0:*   
+LISTEN 0      4096      127.0.0.11:33395      0.0.0.0:*   
+$ docker exec securetask sh -c "touch /app/app.py"   # ¿puede la app modificar su propio código?
+código de salida: 0

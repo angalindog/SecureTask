@@ -23,6 +23,7 @@ from itsdangerous import BadSignature, URLSafeTimedSerializer
 from flask import (Flask, abort, flash, g, redirect, render_template,
                    request, session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
+from werkzeug.serving import WSGIRequestHandler
 
 from security import (check_csrf, csrf_token, headers, load_key,
                       login_required)
@@ -995,8 +996,16 @@ def crear_admin(usuario, clave):
         click.echo("Ingresa con esas credenciales en la URL del servidor.")
 
 
+class Manejador(WSGIRequestHandler):
+    """Hallazgo del laboratorio (nmap -sV y ZAP): el servidor anunciaba
+    'Werkzeug/3.1.9 Python/3.12'. Ahora la cabecera Server no da versiones."""
+
+    def version_string(self):
+        return "SecureTask"
+
+
 init_db()
 if __name__ == "__main__":
     # Por defecto solo escucha en loopback; Docker define SECURETASK_HOST=0.0.0.0.
     app.run(host=os.environ.get("SECURETASK_HOST", "127.0.0.1"), port=5000,
-            ssl_context="adhoc", debug=False)
+            ssl_context="adhoc", debug=False, request_handler=Manejador)

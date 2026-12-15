@@ -31,5 +31,9 @@ venv/
 env/
 
 # Artefactos generados y temporales
-docs/informe.html
-.tmp-lo/
+docs/**/*.aux
+docs/**/*.out
+docs/**/*.toc
+docs/**/*.nav
+docs/**/*.snm
+docs/**/*.vrb

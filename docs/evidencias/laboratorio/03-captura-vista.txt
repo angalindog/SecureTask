@@ -1,0 +1,22 @@
+$ tshark -d tcp.port==5000,tls -r captura-login.pcap -c 14
+    1   0.000000   172.19.0.3 → 172.19.0.2   TCP 74 51692 → 5000 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=886683853 TSecr=0 WS=1024
+    2   0.000013   172.19.0.2 → 172.19.0.3   TCP 74 5000 → 51692 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0 MSS=1460 SACK_PERM TSval=1860566184 TSecr=886683853 WS=1024
+    3   0.000024   172.19.0.3 → 172.19.0.2   TCP 66 51692 → 5000 [ACK] Seq=1 Ack=1 Win=64512 Len=0 TSval=886683853 TSecr=1860566184
+    4   0.000298   172.19.0.3 → 172.19.0.2   TLSv1.2 1592 Client Hello (SNI=securetask)
+    5   0.000304   172.19.0.2 → 172.19.0.3   TCP 66 5000 → 51692 [ACK] Seq=1 Ack=1527 Win=67584 Len=0 TSval=1860566184 TSecr=886683853
+    6   0.001203   172.19.0.2 → 172.19.0.3   TLSv1.3 2490 Server Hello, Change Cipher Spec, Application Data, Application Data, Application Data, Application Data
+    7   0.001221   172.19.0.3 → 172.19.0.2   TCP 66 51692 → 5000 [ACK] Seq=1527 Ack=2425 Win=69632 Len=0 TSval=886683854 TSecr=1860566185
+    8   0.001604   172.19.0.3 → 172.19.0.2   TLSv1.3 146 Change Cipher Spec, Application Data
+    9   0.001652   172.19.0.3 → 172.19.0.2   TLSv1.3 207 Application Data
+   10   0.001687   172.19.0.2 → 172.19.0.3   TLSv1.3 321 Application Data
+   11   0.003178   172.19.0.2 → 172.19.0.3   TLSv1.3 2962 Application Data, Application Data
+   12   0.003190   172.19.0.3 → 172.19.0.2   TCP 66 51692 → 5000 [ACK] Seq=1748 Ack=5576 Win=77824 Len=0 TSval=886683856 TSecr=1860566186
+   13   0.003197   172.19.0.2 → 172.19.0.3   TLSv1.3 856 Application Data
+   14   0.003536   172.19.0.3 → 172.19.0.2   TCP 66 51692 → 5000 [FIN, ACK] Seq=1748 Ack=6366 Win=80896 Len=0 TSval=886683857 TSecr=1860566187
+
+$ tshark ... -Y "frame.number==6" -O tls -V | grep -E "Version|Cipher Suite|Group"
+[Group: Deprecated]
+Cipher Suite: TLS_AES_256_GCM_SHA384 (0x1302)
+Supported Version: TLS 1.3 (0x0304)
+Key Share Entry: Group: X25519MLKEM768, Key Exchange length: 1120
+Group: X25519MLKEM768 (4588)

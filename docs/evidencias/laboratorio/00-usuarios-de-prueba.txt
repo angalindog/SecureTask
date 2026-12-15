@@ -1,0 +1,5 @@
+registro ana_lab: 200 Listo: Cuenta creada. Ya puedes ingresar.
+  tarea 'Pagar la matrícula': 200
+  tarea 'Revisar notas del parcial': 200
+registro beto_lab: 200 Listo: Cuenta creada. Ya puedes ingresar.
+  tarea 'Comprar regalo de cumpleaños': 200

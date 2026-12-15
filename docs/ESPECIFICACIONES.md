@@ -1,5 +1,5 @@
 # SecureTask: especificación técnica y plan de pruebas
-Introducción a la Criptografía y a la Seguridad de la Información. Integrantes: ______ Fecha: ______
+Introducción a la Criptografía y a la Seguridad de la Información. Integrantes: Andrés Felipe Galindo González, John Jairo Páez Albino y Camilo Andrés Medina Sánchez. Profesor: Jorge Eliecer Camargo Mendoza. Fecha: diciembre de 2026.
 
 ## 1. Objetivo y alcance
 Gestor web de tareas personales usado como objeto de estudio para implementar y verificar RNF de seguridad.
@@ -53,42 +53,47 @@ RF01 registro; RF02 ingreso y salida; RF03 crear, ver, editar y eliminar tareas;
 |Elevación|Editar tarea ajena|RNF 04|
 
 ## 7. Casos de prueba
-Automatizados: `python -m pytest -v`. Completar "Obtenido" con la ejecución real.
+Automatizados: `python -m pytest -v`. "Obtenido" corresponde a la ejecución del 14 de diciembre de 2026 (36 pruebas aprobadas; salida en `evidencias/pytest.txt`).
 | Caso | Entrada o acción | Esperado | Obtenido |
 |--|--|--|--|
-|CP01|Registrar y leer users|Hash scrypt| |
-|CP02|Usuario `<x>`, clave corta|No se crea| |
-|CP03|`ana' OR '1'='1' --`|No ingresa| |
-|CP04|Beto edita o borra tarea de Ana|404| |
-|CP05|POST sin token|400| |
-|CP06|5 claves erradas y luego la correcta|Sigue bloqueada| |
-|CP07|Ingresar con 2FA activo|Pide código| |
-|CP08|Leer tasks en SQLite|Texto cifrado| |
-|CP09|Inspeccionar respuesta|Cabeceras y cookie| |
-|CP10|Registrar e ingresar|Eventos auditados| |
-|CP11|Reusar enlace de recuperación|400| |
-|CP12|21 intentos en un minuto|429| |
+|CP01|Registrar y leer users|Hash scrypt|Empieza por `scrypt:`, 162 caracteres|
+|CP02|Usuario `<x>`, clave corta|No se crea|No se crea|
+|CP03|`ana' OR '1'='1' --`|No ingresa|No ingresa|
+|CP04|Beto edita o borra tarea de Ana|404|404|
+|CP05|POST sin token|400|400|
+|CP06|5 claves erradas y luego la correcta|Sigue bloqueada|Ingreso rechazado|
+|CP07|Ingresar con 2FA activo|Pide código|Redirige a `/2fa` sin abrir sesión|
+|CP08|Leer tasks en SQLite|Texto cifrado|Título `gAAAAA...` (Fernet)|
+|CP09|Inspeccionar respuesta|Cabeceras y cookie|CSP, HSTS y cookie `__Host-`|
+|CP10|Registrar e ingresar|Eventos auditados|`registro` y `login_ok`|
+|CP11|Reusar enlace de recuperación|400|400|
+|CP12|21 intentos en un minuto|429|El intento 21 recibe 429|
 
 ## 8. Laboratorio de hacking ético (solo equipos propios)
-1. Red: `nmap -sV -p- 127.0.0.1`. Revisar puertos inesperados. Capturar tráfico con Wireshark en loopback y verificar que viaja sobre TLS.
-2. Web: OWASP ZAP, escaneo automático a https://127.0.0.1:5000 y luego exploración autenticada.
-3. Sistema operativo: `netstat -ano` o `ss -tlnp`; usuario que ejecuta la app; permisos de instance/ (en Windows, `icacls instance`).
-4. Base de datos: abrir database.db con DB Browser for SQLite; comprobar hashes y cifrado; probar qué pasa si alguien copia también data.key.
-5. Dependencias: `pip install pip-audit` y `pip-audit -r requirements.txt`.
+Se hizo el 14 de diciembre de 2026 en una red de Docker aislada (`seclab`) con tres contenedores: la aplicación, un equipo atacante (`nicolaka/netshoot`: nmap, tcpdump, tshark) y OWASP ZAP. Comandos en el anexo del informe; salidas en `evidencias/laboratorio/`.
+1. Red: `nmap -sV -p-` y `nmap --script ssl-enum-ciphers,ssl-cert`. Captura con tcpdump durante un ingreso y análisis con tshark (Wireshark) para verificar que todo viaja sobre TLS.
+2. Web: escaneo base de OWASP ZAP; ataques manuales (inyección SQL, CSRF, IDOR, XSS, panel de administración, fuerza bruta y ráfaga) con `evidencias/scripts/lab_cliente.py`.
+3. Sistema operativo: usuario y capacidades del proceso, puertos en escucha (`ss -tlnp`), permisos de `instance/` y si la aplicación puede modificar su código.
+4. Base de datos: copia de database.db analizada sin la clave y luego con data.key (`evidencias/scripts/lab_bd.py`).
+5. Dependencias: `pip-audit` dentro de la imagen.
 
 | Hallazgo | Componente | Evidencia | Riesgo | Corrección | Repetición |
 |--|--|--|--|--|--|
-| | | | | | |
+|H1 La cabecera Server revela Werkzeug 3.1.9 y Python 3.12.16|Red|nmap -sV, ZAP|Bajo|Manejador HTTP que responde solo `SecureTask`|nmap ya no identifica el servicio|
+|H2 Faltan COOP, COEP y CORP|Web|ZAP|Bajo|Tres cabeceras en `security.py` y prueba nueva|ZAP sin la alerta|
+|H3 El proceso puede modificar su propio código|SO|`touch /app/app.py`|Medio|Código de root; solo `instance/` es del usuario|Permiso denegado|
+|H4 pip 25.0.1 con 6 vulnerabilidades conocidas|SO (imagen)|pip-audit|Bajo|Actualizar pip en el Dockerfile|Sin vulnerabilidades|
+|H5 El CAPTCHA aritmético se resuelve con un script|Web|Fuerza bruta|Medio|Aceptado: el bloqueo y el límite por IP detienen el ataque|Clave correcta rechazada tras el bloqueo|
+|H6 Con data.key y la base se descifran las tareas|BD|Copia de la base|Alto|Aceptado: permisos 0600/0700 y no entregar instance/|Permisos verificados|
 
 ## 9. Limitaciones
-Servidor de desarrollo; el límite por IP vive en memoria y no detiene un DoS distribuido; el bloqueo permite bloquear a terceros; cambiar la clave o salir no revoca cookies copiadas; el registro puede revelar usuarios; las claves están junto a los datos; el enlace de recuperación aparece en la consola.
+Servidor de desarrollo con certificado autofirmado; el límite por IP y los CAPTCHA viven en memoria y no detienen un ataque distribuido; el bloqueo permite bloquear a terceros; las claves están junto a los datos (H6); los códigos de recuperación tienen 40 bits; el enlace de recuperación aparece en la consola.
 
-## 10. Plan y reparto
-| Persona | Día 1 | Día 2 |
-|--|--|--|
-|1|Instalar, pytest, correcciones|Demo|
-|2|Interfaz y pruebas manuales|Diapositivas|
-|3|Laboratorio de red y sistema|Hallazgos|
-|4|Informe|Evidencias y ensayo|
+## 10. Reparto de la exposición
+| Persona | Diapositivas |
+|--|--|
+|Andrés Felipe Galindo González|1 a 4 y cierre (11 y 12)|
+|John Jairo Páez Albino|5 a 7|
+|Camilo Andrés Medina Sánchez|8 a 10|
 
-Demo (5 min): registro y 2FA; tarea y base cifrada; acceso ajeno; bloqueo; recuperación; auditoría.
+Exposición (10 min): guion en `GUION.md` y diapositivas en `PRESENTACION.pptx` (y `.pdf`).

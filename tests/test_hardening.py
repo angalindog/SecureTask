@@ -366,6 +366,16 @@ def test_csp_sin_inline_y_cookie_host():
     assert "Path=/" in cookie
 
 
+def test_cabeceras_del_laboratorio_aislamiento_y_server():
+    # Correcciones de los hallazgos de ZAP y nmap en el laboratorio de hacking ético.
+    r = get(client(), "/")
+    assert r.headers["Cross-Origin-Opener-Policy"] == "same-origin"
+    assert r.headers["Cross-Origin-Resource-Policy"] == "same-origin"
+    assert r.headers["Cross-Origin-Embedder-Policy"] == "require-corp"
+    # La cabecera Server la escribe el servidor HTTP, no Flask: se revisa el manejador.
+    assert m.Manejador.version_string(None) == "SecureTask"
+
+
 def test_secreto_totp_pendiente_no_viaja_en_claro():
     c = user("ana")
     html = get(c, "/2fa/activar").get_data(as_text=True)

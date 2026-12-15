@@ -1,0 +1,12 @@
+$ nmap -sV -p- securetask
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-12-15 03:46 +0000
+Nmap scan report for securetask (172.19.0.2)
+Host is up (0.0000080s latency).
+rDNS record for 172.19.0.2: securetask.seclab
+Not shown: 65534 closed tcp ports (reset)
+PORT     STATE SERVICE  VERSION
+5000/tcp open  ssl/http Werkzeug httpd 3.1.9 (Python 3.12.16)
+MAC Address: 16:50:56:E6:7D:DD (Unknown)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 18.71 seconds

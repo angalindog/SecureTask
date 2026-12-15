@@ -1,0 +1,18 @@
+$ python lab_bd.py copia/database.db
+users (usuario, inicio del hash, longitud):
+   ana_lab    scrypt:32768:8:1$IMRHGiNhQ37E3...  (162 car.)
+   beto_lab   scrypt:32768:8:1$Wqz4pCDBwyOzc...  (162 car.)
+   admin_lab  scrypt:32768:8:1$0k9tWckF9OWAA...  (162 car.)
+tasks (dueño, título tal como está guardado):
+   #1 ana_lab   gAAAAABrILga7dOH7Iy4l6iglH3CHhyMbVwtdAIsnzre...
+   #2 ana_lab   gAAAAABrILgacSsLHeLVSBPyDRw6stHH1Pu1NvZ2F9pQ...
+   #3 beto_lab  gAAAAABrILgaxg4HPZh30ZfhdHN7S0gpBaQ0qQWUB733...
+   #4 beto_lab  gAAAAABrILhdjsaCSjcF2bIreNPYTr2EtLn0A-We_362...
+sessions (id guardado):
+   71de93f6e3a50411b07e32af35f42104...  (64 car. = SHA-256 del sid)
+   792a7b8574f070e68b579d5f4e678c4a...  (64 car. = SHA-256 del sid)
+audit (últimos eventos de ana_lab):
+   2026-12-15 03:47:42  login_rechazado
+   2026-12-15 03:47:42  login_rechazado
+   2026-12-15 03:47:42  login_rechazado
+   2026-12-15 03:47:42  cuenta_bloqueada

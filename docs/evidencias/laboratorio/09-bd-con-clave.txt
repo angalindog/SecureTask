@@ -1,0 +1,6 @@
+$ python lab_bd.py copia/database.db copia/data.key
+Con data.key también robada, los títulos se descifran:
+   #1 ana_lab   Pagar la matrícula
+   #2 ana_lab   Revisar notas del parcial
+   #3 beto_lab  Comprar regalo de cumpleaños
+   #4 beto_lab  <script>alert('xss')</script>

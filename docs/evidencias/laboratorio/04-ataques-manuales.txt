@@ -1,0 +1,14 @@
+$ python lab_cliente.py ataques
+1) Inyección SQL en el login
+   usuario = "ana_lab' OR '1'='1' --" -> 200, 'Error: Credenciales inválidas o cuenta bloqueada temporalmente.'
+2) CSRF: crear una tarea sin token
+   POST /tareas sin csrf -> 400
+3) IDOR: beto_lab recorre los ids de tareas
+   GET /tareas/1/editar -> 404
+   GET /tareas/2/editar -> 404
+   GET /tareas/3/editar -> 200
+   GET /tareas/4/editar -> 404
+4) XSS almacenado en el título de una tarea
+   aparece sin escapar: False; aparece escapado: True
+5) Panel de administración con un usuario normal
+   GET /admin/auditoria -> 403

@@ -1,55 +1,108 @@
-# SecureTask · Preguntas frecuentes y defensa académica
+# Preguntas probables del profesor
 
-Este documento contiene una selección de preguntas probables que el docente podría plantear durante la exposición, junto con respuestas técnicas breves y defensas basadas en los requisitos no funcionales (RNF).
+Respuestas cortas para preparar la ronda de preguntas. Están agrupadas por tema; quien expuso cada
+parte debería responder las de su tema.
 
----
+## Criptografía
 
-## 1. Criptografía y contraseñas
+**¿Por qué scrypt y no SHA-256 para las contraseñas?**
+SHA-256 es muy rápido, y eso es malo para contraseñas: con la base robada, una GPU prueba miles de
+millones por segundo. scrypt es lento a propósito y además necesita memoria (32 MiB por intento con
+nuestros parámetros), lo que encarece los ataques en paralelo con GPU o hardware dedicado. La sal
+aleatoria evita las tablas precalculadas.
 
-**Q: ¿Por qué eligieron scrypt en lugar de SHA-256 o bcrypt para las contraseñas?**
-**A:** SHA-256 es una función de hash rápida diseñada para integridad de datos, lo que la hace vulnerable a ataques de fuerza bruta por hardware especializado (GPU/ASIC). scrypt (usado vía Werkzeug) es una función de derivación de claves "memory-hard": exige una cantidad significativa de memoria, lo que encarece y ralentiza enormemente los intentos de craqueo masivo en paralelo.
+**¿Por qué Fernet y no AES directamente?**
+Fernet es AES-128 en modo CBC con IV aleatorio más HMAC-SHA256 sobre el resultado. Usarlo evita los
+errores comunes al programar AES a mano: repetir el IV, usar ECB u olvidar la autenticación. AES-GCM
+también habría servido, pero obliga a manejar bien los nonces; Fernet ya trae todo resuelto.
 
-**Q: Si un atacante roba la base de datos, ¿puede descifrar las tareas de los usuarios?**
-**A:** No solo con la base de datos. Los títulos y descripciones están cifrados con Fernet (AES-128-CBC + HMAC-SHA256). Necesitaría también el archivo `instance/data.key`. Por eso documentamos que la seguridad del sistema depende de la protección física y de permisos del directorio `instance/`.
+**¿Qué significa que los títulos empiecen por `gAAAAA`?**
+Es el comienzo de cada token de Fernet en Base64: el byte de versión `0x80` seguido de la fecha, cuyos
+primeros bytes son ceros. No es parte del texto cifrado.
 
-**Q: ¿Cómo evitan que el servidor tarde más tiempo en responder si un usuario no existe? (Enumeración)**
-**A:** En el proceso de login, si el nombre de usuario no se encuentra en la base de datos, el servidor ejecuta una comparación contra un hash ficticio (`DUMMY`). Esto iguala el tiempo de procesamiento con el de un usuario existente, evitando que un atacante deduzca qué nombres son válidos midiendo la latencia de respuesta.
+**Si se roban la base de datos, ¿pueden leer las tareas?**
+Solo con la base, no: ven hashes scrypt y textos cifrados. Si además se roban `data.key`, sí; lo
+probamos en el laboratorio (hallazgo H6). Por eso la clave tiene permisos 0600 y no se entrega, y en
+producción habría que guardarla fuera del servidor, en un gestor de secretos.
 
----
+**¿Por qué la sesión y el enlace de recuperación se firman y no se cifran?**
+Porque lo que necesitamos ahí es integridad: que el usuario no pueda cambiar su contenido. El HMAC lo
+garantiza. No guardamos nada secreto en la cookie; el secreto TOTP pendiente, que es la excepción,
+va cifrado con Fernet.
 
-## 2. Autenticación y sesiones
+**TOTP usa HMAC-SHA1. ¿No está roto SHA-1?**
+Lo que se rompió de SHA-1 es la resistencia a colisiones. HMAC no depende de esa propiedad, así que
+HMAC-SHA1 sigue siendo seguro. Además es lo que usan por defecto las aplicaciones de autenticación.
 
-**Q: ¿Por qué usan sesiones de servidor en lugar de cookies firmadas (JWT o similares)?**
-**A:** Las cookies firmadas que guardan todo el estado en el cliente son difíciles de revocar antes de que caduquen. Al usar sesiones de servidor, podemos invalidar una sesión instantáneamente (logout, cambio de clave o revocación remota) simplemente marcándola como revocada en la base de datos. Además, la cookie solo viaja con un identificador (sid) aleatorio, reduciendo la superficie de exposición.
+**¿Cómo evitan que un código TOTP se reutilice?**
+Guardamos el último paso de tiempo aceptado (`totp_last`). Un código de ese paso o de uno anterior se
+rechaza, aunque todavía esté dentro de la ventana de 30 segundos.
 
-**Q: ¿Qué significa el prefijo `__Host-` en la cookie de sesión?**
-**A:** Es una medida de endurecimiento (cookie prefix). Obliga a que la cookie se envíe solo por HTTPS (`Secure`), que el `Path` sea `/` y, lo más importante, impide que se defina un dominio (`Domain`). Esto protege contra ataques de fijación de cookies desde subdominios menos seguros.
+**¿Por qué el identificador de sesión se guarda con SHA-256 sin sal?**
+Porque es un valor aleatorio de 256 bits: no hay diccionario posible y la sal no aporta nada. La sal
+hace falta cuando el valor original es predecible, como una contraseña.
 
-**Q: ¿Cómo protegen el secreto TOTP de un usuario?**
-**A:** El secreto no se guarda en texto claro en la base de datos; se guarda cifrado con la clave maestra de la aplicación (`data.key`). Solo se descifra en memoria el tiempo estrictamente necesario para validar el código ingresado.
+**¿Y los códigos de recuperación?**
+Son de 40 bits para que se puedan escribir a mano. Con la base robada se podrían encontrar por fuerza
+bruta, aunque al atacante le seguiría faltando la contraseña. Está en las mejoras: calcularlos con
+un HMAC con clave.
 
----
+**¿Qué es X25519MLKEM768?**
+Es el acuerdo de llaves que negoció TLS 1.3 en la captura. Combina Diffie-Hellman sobre la curva
+X25519 con ML-KEM-768, un algoritmo poscuántico estandarizado por el NIST (FIPS 203). Si alguien graba
+el tráfico hoy, no podría descifrarlo más adelante con un computador cuántico. Lo trae OpenSSL 3.5 por
+defecto; no lo configuramos nosotros.
 
-## 3. Ataques y mitigaciones
+**El certificado es autofirmado. ¿Entonces TLS no sirve?**
+Sí cifra, pero no autentica al servidor: el navegador no puede saber si habla con nosotros o con un
+intermediario. Es el problema del ataque de intermediario sobre Diffie-Hellman. En producción hace
+falta un certificado de una autoridad de certificación.
 
-**Q: ¿Cómo previene su aplicación el secuestro de clics (Clickjacking)?**
-**A:** Implementamos la cabecera `X-Frame-Options: DENY` y la directiva `frame-ancestors 'none'` en la CSP. Esto impide que la aplicación sea cargada dentro de un `<iframe>` en un sitio malicioso.
+## Autenticación y sesiones
 
-**Q: El CAPTCHA que implementaron es muy sencillo (aritmético). ¿Es suficiente?**
-**A:** En el contexto de este laboratorio, sí. Actúa como una barrera de coste que se activa solo tras 3 fallos desde una misma IP. No pretende detener a un adversario con recursos de IA, sino dificultar los scripts automatizados básicos sin depender de servicios externos como reCAPTCHA, lo cual es coherente con nuestro requisito de no usar CDNs ni scripts de terceros.
+**¿Cómo evitan que se sepa qué usuarios existen?**
+El mensaje de error es el mismo para usuario inexistente y contraseña equivocada, y si el usuario no
+existe igual se calcula scrypt contra un hash de relleno, para que el tiempo de respuesta no lo delate.
+El registro tampoco confirma si un nombre ya estaba tomado.
 
-**Q: ¿Qué pasa si un usuario intenta subir una tarea de 10 MB?**
-**A:** Tenemos un límite de 20 POST sensibles por minuto por IP para evitar abusos. Además, Flask y Werkzeug tienen límites de tamaño de petición por defecto. En producción, esto se reforzaría en el proxy inverso (Nginx/Gunicorn) para proteger la disponibilidad.
+**¿Por qué sesiones de servidor y no solo una cookie firmada?**
+Una cookie firmada no se puede invalidar antes de que venza. Con sesiones en el servidor podemos
+revocarlas al salir, al cambiar la contraseña o desde "Mi cuenta".
 
----
+**¿Qué hace el prefijo `__Host-` de la cookie?**
+Obliga a que la cookie tenga `Secure`, `Path=/` y no tenga `Domain`. Así un subdominio no puede
+sobrescribirla.
 
-## 4. Arquitectura y laboratorio
+## Ataques y laboratorio
 
-**Q: ¿Por qué dicen que la búsqueda de tareas se hace "en memoria"?**
-**A:** Como el título y el cuerpo están cifrados en la base de datos, el motor SQL no puede buscar texto dentro de ellos. La aplicación descarga las tareas del usuario, las descifra en el servidor y luego filtra los resultados. Es un compromiso necesario para mantener la privacidad de los datos en reposo sin usar extensiones de búsqueda cifrada compleja.
+**¿Qué pasa si alguien envía una tarea de 10 MB?**
+La aplicación limita el cuerpo de las peticiones a 16 KB (`MAX_CONTENT_LENGTH`) y responde 413 con una
+página de error genérica. En producción también se limitaría en el proxy (Nginx, por ejemplo).
 
-**Q: ¿Qué hallazgo destacable obtuvieron en el laboratorio?**
-**A:** Detectamos que en sistemas de archivos NTFS (como los de Windows a través de WSL), los permisos de Linux (`chmod 600`) no se aplican realmente y el archivo aparece como accesible para todos (`777`). Lo documentamos como un hallazgo crítico para el despliegue: en un servidor real se debe usar un sistema de archivos POSIX (ext4) para que la protección de las claves sea efectiva.
+**El CAPTCHA lo resolvió un script. ¿Para qué sirve entonces?**
+Frena a alguien que intente a mano o con herramientas genéricas, pero no a un script hecho para la
+aplicación; lo encontramos en el laboratorio (H5). La fuerza bruta la detienen el bloqueo de la cuenta
+tras cinco fallos y el límite de 20 POST por minuto. Un CAPTCHA más fuerte exigiría un servicio externo
+o imágenes, y eso rompe la política de contenido que tenemos.
 
-**Q: ¿Es el contenedor Docker apto para producción?**
-**A:** No tal como está. Es una prueba de concepto que usa el servidor de desarrollo de Flask y un certificado TLS autofirmado. Para producción, el contenedor debería usar un servidor WSGI como Gunicorn y el TLS debería ser gestionado por un proxy inverso con certificados válidos (como Let's Encrypt).
+**¿El bloqueo de cuenta no permite bloquear a otro usuario a propósito?**
+Sí, es una limitación conocida: cinco intentos fallidos bloquean la cuenta de cualquiera durante 15
+minutos. El límite por IP lo reduce, pero no lo evita si el atacante usa muchas IP.
+
+**¿Cómo protegen contra clickjacking?**
+Con `X-Frame-Options: DENY` y `frame-ancestors 'none'` en la CSP: la aplicación no se puede cargar
+dentro de un `iframe`.
+
+**¿Qué encontraron con ZAP?**
+Ninguna falla de riesgo alto ni medio. Cuatro alertas bajas: la versión del servidor en la cabecera
+`Server` y tres cabeceras de aislamiento que faltaban (COOP, COEP y CORP). Las corregimos y el segundo
+escaneo ya no las reporta.
+
+**¿Por qué el proceso no debía poder escribir en su código?**
+Si alguien lograra ejecutar código dentro de la aplicación, podría modificar `app.py` y dejar una puerta
+trasera que sobreviva a reinicios. Ahora el código es de root y el usuario de la aplicación solo puede
+escribir en `instance/`.
+
+**¿Docker sirve para producción así como está?**
+No. Usa el servidor de desarrollo de Flask y un certificado autofirmado. En producción iría un
+servidor WSGI como Gunicorn detrás de un proxy inverso como Nginx, con un certificado válido.

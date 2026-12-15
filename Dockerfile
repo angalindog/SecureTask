@@ -12,15 +12,19 @@ RUN groupadd --system securetask \
     && useradd --system --gid securetask --home-dir /app --no-create-home securetask
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Hallazgo del laboratorio (pip-audit): el pip de la imagen base tenía vulnerabilidades conocidas.
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt
 
 COPY app.py security.py ./
 COPY templates ./templates
 COPY static ./static
 
-# instance/ guarda claves y base; se crea con permisos del usuario de la app.
+# instance/ guarda claves y base: es lo único que el usuario de la app puede escribir.
+# El código queda de root y solo de lectura (hallazgo del laboratorio: antes era de securetask).
 RUN mkdir -p /app/instance \
-    && chown -R securetask:securetask /app
+    && chown securetask:securetask /app/instance \
+    && chmod 700 /app/instance
 
 USER securetask
 EXPOSE 5000

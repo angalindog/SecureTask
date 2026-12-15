@@ -52,7 +52,7 @@ def csrf_token():
 
 
 def check_csrf():
-    """Rechaza cualquier POST sin token CSRF válido (RNF05)."""
+    """Rechaza cualquier POST sin token CSRF válido (RNF03)."""
     if request.method != "POST":
         return None
     enviado = request.form.get("csrf", "")
@@ -74,7 +74,7 @@ def login_required(view):
 
 
 def headers(resp):
-    """Cabeceras de seguridad para todas las respuestas (RNF09)."""
+    """Cabeceras de seguridad para todas las respuestas (RNF05)."""
     resp.headers["Content-Security-Policy"] = (
         "default-src 'self'; img-src 'self' data:; style-src 'self'; "
         "script-src 'self'; object-src 'none'; base-uri 'self'; "

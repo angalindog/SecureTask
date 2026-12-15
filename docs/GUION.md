@@ -22,7 +22,7 @@ Buenos días, profesor. Somos Andrés, John y Camilo. Les vamos a presentar Secu
 
 **Diapositiva 3. ¿Qué hicimos?**
 
-Hicimos tres cosas. Primero, la aplicación: un gestor de tareas personales en Flask. La escogimos porque, aunque parece inofensiva, tiene lo que hay que proteger en casi cualquier aplicación web: cuentas con contraseña, datos personales, sesiones y una forma de recuperar el acceso. Segundo, le implementamos doce requisitos de seguridad, cada uno con al menos una prueba automatizada; en total son 36 pruebas y pasan todas. Y tercero, montamos un laboratorio de hacking ético contra nuestro propio sistema para encontrar lo que las pruebas no veían.
+Hicimos tres cosas. Primero, la aplicación: un gestor de tareas personales en Flask. La escogimos porque, aunque parece inofensiva, tiene lo que hay que proteger en casi cualquier aplicación web: cuentas con contraseña, datos personales, sesiones y una forma de recuperar el acceso. Segundo, le implementamos seis requisitos de seguridad, cada uno con al menos una prueba automatizada; en total son 36 pruebas y pasan todas. Y tercero, montamos un laboratorio de hacking ético contra nuestro propio sistema para encontrar lo que las pruebas no veían.
 
 **Diapositiva 4. Arquitectura**
 
@@ -32,9 +32,9 @@ Así está organizada. El navegador solo habla con el servidor por HTTPS. Antes 
 
 ## John
 
-**Diapositiva 5. Los 12 requisitos**
+**Diapositiva 5. Los 6 requisitos**
 
-Estos son los doce requisitos. Cada uno tiene un criterio de aceptación que se puede probar, y los relacionamos con las categorías del OWASP Top 10 de 2025. Por ejemplo, «solo tareas propias» significa que si Beto intenta abrir una tarea de Ana, el servidor responde 404, como si no existiera; y «bloqueo tras cinco fallos» deja la cuenta bloqueada quince minutos. Para cada requisito hay un caso de prueba automatizado, y a medida que agregamos controles escribimos 24 pruebas más. Son 36 y pasan todas.
+Estos son los seis requisitos. Cada uno agrupa controles que protegen lo mismo, y los relacionamos con las categorías del OWASP Top 10 de 2025. El primero es que los datos estén protegidos con criptografía, que explico en las dos diapositivas siguientes. Después, que las entradas no permitan inyección; que cada usuario solo vea sus tareas, de modo que si Beto intenta abrir una de Ana el servidor responde 404, y que ningún formulario se pueda enviar desde otro sitio gracias al token CSRF; una autenticación fuerte, con bloqueo tras cinco fallos, límite de peticiones y segundo factor; la conexión por HTTPS con sesiones de quince minutos; y por último la recuperación de contraseña con un enlace que vence y un registro de auditoría. Cada requisito tiene sus casos de prueba, doce en total, y escribimos 24 pruebas más para los controles que agregamos. Son 36 y pasan todas.
 
 **Diapositiva 6. Lo que se guarda**
 
@@ -66,7 +66,7 @@ En total encontramos seis cosas. Corregimos cuatro: quitamos la versión del ser
 
 **Diapositiva 11. Conclusiones**
 
-Para cerrar: los doce requisitos funcionan y las 36 pruebas pasan. Lo que más aprendimos es que no hizo falta programar ningún algoritmo a mano; lo difícil fue escoger el adecuado para cada dato: hash lento para las contraseñas, cifrado para lo que hay que leer después y firma para lo que solo hay que proteger de cambios. Y el laboratorio nos mostró fallas que estaban en la configuración y no en el código. Lo que queda por mejorar es usar un certificado de una autoridad, sacar la clave de cifrado del servidor y proteger mejor los códigos de recuperación.
+Para cerrar: los seis requisitos funcionan y las 36 pruebas pasan. Lo que más aprendimos es que no hizo falta programar ningún algoritmo a mano; lo difícil fue escoger el adecuado para cada dato: hash lento para las contraseñas, cifrado para lo que hay que leer después y firma para lo que solo hay que proteger de cambios. Y el laboratorio nos mostró fallas que estaban en la configuración y no en el código. Lo que queda por mejorar es usar un certificado de una autoridad, sacar la clave de cifrado del servidor y proteger mejor los códigos de recuperación.
 
 **Diapositiva 12. Gracias**
 

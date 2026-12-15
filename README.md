@@ -6,7 +6,7 @@ Criptografía y a la Seguridad de la Información** (Universidad Nacional de Col
 Integrantes: Andrés Felipe Galindo González, John Jairo Páez Albino y Camilo Andrés Medina Sánchez.
 Profesor: Jorge Eliecer Camargo Mendoza.
 
-Sobre la aplicación implementamos doce requisitos no funcionales de seguridad, cada uno con sus casos
+Sobre la aplicación implementamos seis requisitos no funcionales de seguridad, cada uno con sus casos
 de prueba, y al final hicimos un laboratorio de hacking ético contra nuestro propio sistema.
 
 ## Entregables
@@ -68,7 +68,7 @@ flask --app app crear-admin --usuario admin_demo
 python -m pytest -v
 ```
 
-Son 36 pruebas: los 12 casos de los requisitos (`tests/test_security.py`) y 24 de los controles que
+Son 36 pruebas: los 12 casos de prueba de los requisitos (`tests/test_security.py`) y 24 de los controles que
 agregamos después (`tests/test_hardening.py`). La última ejecución está en
 `docs/evidencias/pytest.txt`.
 

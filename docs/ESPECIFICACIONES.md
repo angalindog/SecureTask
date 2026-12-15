@@ -18,20 +18,16 @@ Tablas: users(id, username, password, totp, fails, locked), tasks(id, user_id, t
 RF01 registro; RF02 ingreso y salida; RF03 crear, ver, editar y eliminar tareas; RF04 activar 2FA con QR; RF05 recuperar contraseña; RF06 consultar actividad propia.
 
 ## 4. Requisitos no funcionales
-| ID | Requisito y criterio de aceptación | Dónde | OWASP 2025 |
-|--|--|--|--|
-|01|Hash scrypt con sal; 12 a 128 caracteres|register, reset|A04|
-|02|Validación en servidor y escape de salida|register, read_task, Jinja|A05|
-|03|SQL solo parametrizado|app.py|A05|
-|04|Acceso solo a tareas propias (404)|own_task|A01|
-|05|POST sin token CSRF responde 400|check_csrf|A01|
-|06|5 fallos bloquean 15 min|fail|A07|
-|07|TOTP opcional|second_factor|A07|
-|08|Tareas y secreto TOTP cifrados|Fernet|A04|
-|09|HTTPS, cabeceras, cookie protegida, sesión 15 min|security.py|A02|
-|10|Auditoría sin secretos|audit|A09|
-|11|Enlace firmado, 10 min, un solo uso|reset|A07|
-|12|Máximo 20 POST sensibles por minuto e IP (429)|rate_limit|A06|
+Cada requisito agrupa controles que protegen lo mismo.
+
+| ID | Requisito y criterio de aceptación | Dónde | OWASP 2025 | Pruebas |
+|--|--|--|--|--|
+|01|Datos protegidos con criptografía: hash scrypt con sal (12 a 128 caracteres); tareas y secreto TOTP cifrados con Fernet|register, reset, Fernet|A04|CP01, CP08|
+|02|Entradas seguras: validación en servidor, escape de salida y SQL solo parametrizado|register, read_task, Jinja, app.py|A05|CP02, CP03|
+|03|Control de acceso: solo tareas propias (404) y POST sin token CSRF responde 400|own_task, check_csrf|A01|CP04, CP05|
+|04|Autenticación fuerte: 5 fallos bloquean 15 min, máximo 20 POST sensibles por minuto e IP (429) y TOTP opcional|fail, rate_limit, second_factor|A07|CP06, CP07, CP12|
+|05|Conexión y sesión seguras: HTTPS, cabeceras, cookie protegida y sesión de 15 min|security.py|A02|CP09|
+|06|Recuperación y auditoría: enlace firmado, 10 min, un solo uso; auditoría sin secretos|reset, audit|A07, A09|CP10, CP11|
 
 ## 5. Criptografía aplicada
 | Necesidad | Mecanismo | Por qué |
@@ -45,12 +41,12 @@ RF01 registro; RF02 ingreso y salida; RF03 crear, ver, editar y eliminar tareas;
 ## 6. Modelo de amenazas (STRIDE)
 | Amenaza | Ejemplo | Control |
 |--|--|--|
-|Suplantación|Adivinar contraseñas|RNF 06, 07, 12|
-|Manipulación|Inyección, CSRF|RNF 02, 03, 05|
-|Repudio|Negar una acción|RNF 10|
-|Divulgación|Robo de la base de datos|RNF 01, 08|
-|Denegación|Ráfaga de intentos|RNF 12 (parcial)|
-|Elevación|Editar tarea ajena|RNF 04|
+|Suplantación|Adivinar contraseñas|RNF 04|
+|Manipulación|Inyección, CSRF|RNF 02, 03|
+|Repudio|Negar una acción|RNF 06|
+|Divulgación|Robo de la base de datos|RNF 01|
+|Denegación|Ráfaga de intentos|RNF 04 (parcial)|
+|Elevación|Editar tarea ajena|RNF 03|
 
 ## 7. Casos de prueba
 Automatizados: `python -m pytest -v`. "Obtenido" corresponde a la ejecución del 14 de diciembre de 2026 (36 pruebas aprobadas; salida en `evidencias/pytest.txt`).

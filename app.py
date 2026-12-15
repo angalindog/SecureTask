@@ -56,21 +56,21 @@ logging.basicConfig(filename=str(RUTA_LOG), level=logging.INFO,
                     format="%(asctime)s %(message)s")
 
 cipher = Fernet(load_key(app.instance_path, "data.key"))
-app.before_request(check_csrf)          # RNF05: todo POST exige CSRF
-app.after_request(headers)              # RNF09: cabeceras en cada respuesta
+app.before_request(check_csrf)          # RNF03: todo POST exige CSRF
+app.after_request(headers)              # RNF05: cabeceras en cada respuesta
 app.jinja_env.globals["csrf_token"] = csrf_token
 
 DUMMY = generate_password_hash("relleno-para-igualar-tiempos")
 ESTADOS = {"pendiente": "Pendiente", "en_progreso": "En progreso",
            "completada": "Completada"}
 PRIORIDADES = {"baja": "Baja", "media": "Media", "alta": "Alta"}
-SESION_SEGUNDOS = 15 * 60      # RNF09: 15 minutos de inactividad
+SESION_SEGUNDOS = 15 * 60      # RNF05: 15 minutos de inactividad
 PRE_2FA_SEGUNDOS = 5 * 60      # el paso previo al 2FA caduca en 5 minutos
 CAPTCHA_SEGUNDOS = 5 * 60
 CAPTCHA_FALLOS = 3             # tras 3 fallos por IP se pide CAPTCHA
 
 # Estructuras en memoria. Se documenta que se reinician con el proceso.
-hits = {}                      # rate limit por IP (RNF12)
+hits = {}                      # rate limit por IP (RNF04)
 captchas = {}                  # nonce -> (respuesta, expira, ip); nunca en cookie
 signer = URLSafeTimedSerializer(app.config["SECRET_KEY"], salt="reset")
 
@@ -185,7 +185,7 @@ def init_db():
 
 
 def audit(evento, uid=None):
-    """Registra un evento sin guardar contraseñas, códigos ni secretos (RNF10)."""
+    """Registra un evento sin guardar contraseñas, códigos ni secretos (RNF06)."""
     if uid is None:
         uid = session.get("uid")
     ip = request.remote_addr or "?"
@@ -302,7 +302,7 @@ def admin_required(view):
 # Utilidades de autenticación
 # ---------------------------------------------------------------------------
 def fail(user):
-    """Suma un fallo; al quinto bloquea 15 minutos (RNF06)."""
+    """Suma un fallo; al quinto bloquea 15 minutos (RNF04)."""
     n = (user["fails"] or 0) + 1
     if n >= 5:
         db().execute("UPDATE users SET fails=0, locked=? WHERE id=?",
@@ -459,7 +459,7 @@ def login():
         if captcha_requerido(ip):
             if not validar_captcha():
                 if u and not bloqueado:
-                    fail(u)                       # mantiene el bloqueo de RNF06
+                    fail(u)                       # mantiene el bloqueo de RNF04
                 registrar_fallo_login(ip, usuario)
                 audit("captcha_fallido", u["id"] if u else None)
                 flash("Completa la verificación humana para continuar.", "error")
@@ -725,7 +725,7 @@ def reset(token):
 # Tareas
 # ---------------------------------------------------------------------------
 def leer_tarea():
-    """Valida en servidor y cifra título y descripción (RNF01/02/08)."""
+    """Valida en servidor y cifra título y descripción (RNF01 y RNF02)."""
     titulo = request.form.get("title", "").strip()
     cuerpo = request.form.get("body", "").strip()
     estado = request.form.get("status", "pendiente")
@@ -749,7 +749,7 @@ def leer_tarea():
 
 
 def own_task(tid):
-    """Devuelve una tarea solo si pertenece al usuario; si no, 404 (RNF04)."""
+    """Devuelve una tarea solo si pertenece al usuario; si no, 404 (RNF03)."""
     fila = db().execute("SELECT * FROM tasks WHERE id=? AND user_id=?",
                         (tid, session["uid"])).fetchone()
     if not fila:
@@ -961,7 +961,7 @@ for codigo in (400, 403, 404, 413, 429, 500):
 
 @app.before_request
 def rate_limit():
-    """Máximo 20 POST sensibles por minuto e IP (RNF12)."""
+    """Máximo 20 POST sensibles por minuto e IP (RNF04)."""
     if request.method != "POST":
         return None
     if request.endpoint not in {"login", "register", "second_factor", "recover",
